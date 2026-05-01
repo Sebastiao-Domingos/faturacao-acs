@@ -1,0 +1,40 @@
+{
+  "name": "faturacao-ac",
+  "version": "1.0.0",
+  "description": "Sistema de Faturação para Empresa de ACs",
+  "main": "electron.js",
+  "scripts": {
+    "start": "concurrently \"npm run react-start\" \"wait-on http://localhost:3000 && electron .\"",
+    "react-start": "react-scripts start",
+    "build": "react-scripts build && electron-builder",
+    "electron": "electron ."
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "better-sqlite3": "^9.4.3",
+    "electron-store": "^8.1.0",
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.8.2",
+    "recharts": "^2.12.0",
+    "lucide-react": "^0.363.0",
+    "date-fns": "^3.3.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0",
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3"
+  },
+  "browserslist": {
+    "production": ["last 1 electron version"],
+    "development": ["last 1 electron version"]
+  },
+  "build": {
+    "appId": "ao.faturacao.ac",
+    "productName": "FaturaAC",
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis" }
+  }
+}
